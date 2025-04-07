@@ -5,10 +5,9 @@ import typing
 import logging
 import time
 
-import requests
-
 from ..core import app
 from . import constants
+from security import safe_requests
 
 
 class VersionManager:
@@ -37,7 +36,7 @@ class VersionManager:
     
     async def get_release_list(self) -> list:
         """获取发行列表"""
-        rls_list_resp = requests.get(
+        rls_list_resp = safe_requests.get(
             url="https://api.github.com/repos/RockChinQ/LangBot/releases",
             proxies=self.ap.proxy_mgr.get_forward_proxies(),
             timeout=5
@@ -78,7 +77,7 @@ class VersionManager:
         self.ap.logger.info("开始下载最新版本: {}".format(latest_rls['zipball_url']))
 
         zip_url = latest_rls['zipball_url']
-        zip_resp = requests.get(
+        zip_resp = safe_requests.get(
             url=zip_url,
             proxies=self.ap.proxy_mgr.get_forward_proxies()
         )
