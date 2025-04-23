@@ -33,3 +33,4 @@ dashscope
 
 # indirect
 taskgroup==0.0.0a4
+defusedxml==0.7.1
