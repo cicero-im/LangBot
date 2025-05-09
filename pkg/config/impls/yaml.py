@@ -34,11 +34,11 @@ class YAMLConfigFile(file_model.ConfigFile):
 
         if self.template_file_name is not None:
             with open(self.template_file_name, "r", encoding="utf-8") as f:
-                self.template_data = yaml.load(f, Loader=yaml.FullLoader)
+                self.template_data = yaml.load(f, Loader=yaml.SafeLoader)
 
         with open(self.config_file_name, "r", encoding="utf-8") as f:
             try:
-                cfg = yaml.load(f, Loader=yaml.FullLoader)
+                cfg = yaml.load(f, Loader=yaml.SafeLoader)
             except yaml.YAMLError as e:
                 raise Exception(f"配置文件 {self.config_file_name} 语法错误: {e}")
 
