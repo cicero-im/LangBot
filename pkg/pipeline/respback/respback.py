@@ -1,6 +1,4 @@
 from __future__ import annotations
-
-import random
 import asyncio
 
 
@@ -9,6 +7,7 @@ from ...core import app
 from .. import stage, entities, stagemgr
 from ...core import entities as core_entities
 from ...config import manager as cfg_mgr
+import secrets
 
 
 @stage.stage_class("SendResponseBackStage")
@@ -22,7 +21,7 @@ class SendResponseBackStage(stage.PipelineStage):
         
         random_range = (self.ap.platform_cfg.data['force-delay']['min'], self.ap.platform_cfg.data['force-delay']['max'])
 
-        random_delay = random.uniform(*random_range)
+        random_delay = secrets.SystemRandom().uniform(*random_range)
 
         self.ap.logger.debug(
             "根据规则强制延迟回复: %s s",

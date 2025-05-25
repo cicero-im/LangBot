@@ -1,10 +1,10 @@
-import random
 
 
 from .. import rule as rule_model
 from .. import entities
 from ....core import entities as core_entities
 from ....platform.types import message as platform_message
+import secrets
 
 
 @rule_model.rule_class("random")
@@ -20,6 +20,6 @@ class RandomRespRule(rule_model.GroupRespondRule):
         random_rate = rule_dict['random']
         
         return entities.RuleJudgeResult(
-            matching=random.random() < random_rate,
+            matching=secrets.SystemRandom().random() < random_rate,
             replacement=message_chain
         )

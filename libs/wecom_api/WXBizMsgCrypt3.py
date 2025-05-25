@@ -8,7 +8,6 @@
 # ------------------------------------------------------------------------
 import logging
 import base64
-import random
 import hashlib
 import time
 import struct
@@ -17,6 +16,7 @@ import xml.etree.cElementTree as ET
 import socket
 
 from . import ierror
+import secrets
 
 
 """
@@ -199,7 +199,7 @@ class Prpcrypt(object):
         """ 随机生成16位字符串
         @return: 16位字符串
         """
-        return str(random.randint(1000000000000000, 9999999999999999)).encode()
+        return str(secrets.SystemRandom().randint(1000000000000000, 9999999999999999)).encode()
 
 
 class WXBizMsgCrypt(object):
