@@ -7,9 +7,9 @@ import base64
 import logging
 
 import pydantic.v1 as pydantic
-import requests
 
 from ..core import app
+from security import safe_requests
 
 
 class Announcement(pydantic.BaseModel):
@@ -47,7 +47,7 @@ class AnnouncementManager:
         self
     ) -> list[Announcement]:
         """获取所有公告"""
-        resp = requests.get(
+        resp = safe_requests.get(
             url="https://api.github.com/repos/RockChinQ/LangBot/contents/res/announcement.json",
             proxies=self.ap.proxy_mgr.get_forward_proxies(),
             timeout=5

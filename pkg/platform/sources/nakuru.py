@@ -15,6 +15,7 @@ from ...pipeline.longtext.strategies import forward
 from ...platform.types import message as platform_message
 from ...platform.types import entities as platform_entities
 from ...platform.types import events as platform_events
+from security import safe_requests
 
 
 class NakuruProjectMessageConverter(adapter_model.MessageConverter):
@@ -309,8 +310,7 @@ class NakuruProjectAdapter(adapter_model.MessageSourceAdapter):
 
     async def run_async(self):
         try:
-            import requests
-            resp = requests.get(
+            resp = safe_requests.get(
                 url="http://{}:{}/get_login_info".format(self.cfg['host'], self.cfg['http_port']),
                 headers={
                     'Authorization': "Bearer " + self.cfg['token'] if 'token' in self.cfg else ""
