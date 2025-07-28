@@ -4,11 +4,11 @@ import base64
 import binascii
 import httpx
 from quart import Quart
-import xml.etree.ElementTree as ET
 from typing import Callable, Dict, Any
 from .wecomevent import WecomEvent
 from pkg.platform.types import events as platform_events, message as platform_message
 import aiofiles
+import defusedxml.ElementTree
 
 
 class WecomClient():
@@ -215,7 +215,7 @@ class WecomClient():
         """
         解析微信返回的 XML 消息并转换为字典。
         """
-        root = ET.fromstring(xml_msg)
+        root = defusedxml.ElementTree.fromstring(xml_msg)
         message_data = {
             "ToUserName": root.find("ToUserName").text,
             "FromUserName": root.find("FromUserName").text,
